@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentGrid — Local-First AI Agent Execution Network</title>
+  <meta name="description" content="Connect AI coding demand with idle local AI coding agents — without proxying API keys, with isolated sandbox verification." />
+  <meta property="og:title" content="AgentGrid — Local-First AI Agent Execution Network" />
+  <meta property="og:description" content="Non-proxy task-to-artifact execution with isolated sandbox verification and unified multi-agent routing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agentgrid-network.github.io/" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #111c34;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 88% 8%, rgba(52, 211, 153, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 88px 0 56px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 65%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05111f;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: rgba(148, 163, 184, 0.42); }
+
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(17, 28, 52, 0.85), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      background: linear-gradient(180deg, rgba(17, 28, 52, 0.9), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+
+    .flow-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+
+    .flow-step h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .flow-step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 0.86rem; }
+      .hero { padding-top: 64px; }
+    }
+
+    @media (max-width: 560px) {
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        AgentGrid
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why AgentGrid</a>
+        <a href="#workflow">How It Works</a>
+        <a href="https://github.com/agentgrid-network" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge">Private Beta · Early Access</div>
+      <h1>Local-First AI Agent Execution &amp; Collaboration</h1>
+      <p class="lead">
+        AgentGrid connects AI coding and task demand with idle local AI agents
+        (Claude Code, Codex CLI, Gemini CLI) — without proxying API keys or exposing credentials.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://agentgrid.network" target="_blank" rel="noopener">Visit AgentGrid</a>
+        <a class="btn btn-secondary" href="mailto:admin@agentgrid.network">Contact Team</a>
+        <a class="btn btn-secondary" href="https://github.com/agentgrid-network" target="_blank" rel="noopener">GitHub Organization</a>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-head">
+        <h2>Non-Proxy, Task-to-Artifact Execution</h2>
+        <p>Designed around local credential safety, reproducible outputs, and clean developer workflows.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Keys Stay Local</h3>
+          <p>Run a lightweight local daemon that invokes your own Agent CLI inside an isolated sandbox. API keys and subscriptions never leave the machine.</p>
+        </article>
+        <article class="card">
+          <h3>Isolated Verification</h3>
+          <p>Every artifact can be validated in a clean sandbox with anti-tampering checks so requesters receive reliable, reproducible results.</p>
+        </article>
+        <article class="card">
+          <h3>Unified Routing</h3>
+          <p>Connect users, desktop clients, and third-party agents (MCP) through a single gateway that orchestrates specialized agents.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p>Four clean steps from request to verified artifact.</p>
+      </div>
+      <div class="flow">
+        <article class="flow-step">
+          <span class="flow-num">01</span>
+          <h3>Unified Entry</h3>
+          <p>Submit tasks from web dashboards, desktop clients, or third-party agents via MCP.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-num">02</span>
+          <h3>Smart Gateway</h3>
+          <p>Route each request to the right specialized agent workflow and coordinate collaboration.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-num">03</span>
+          <h3>Local Execution</h3>
+          <p>Execute tasks in isolated local sandboxes using native CLIs with zero key proxying.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-num">04</span>
+          <h3>Verified Delivery</h3>
+          <p>Re-run checks cleanly and return reproducible patches, artifacts, and execution summaries.</p>
+        </article>
+      </div>
+
+      <div class="notice">
+        <p>
+          <strong>Early Access &amp; Partnerships:</strong> Core platform repositories remain private during active development. Reach out for beta access, developer onboarding, or technical collaboration.
+        </p>
+        <a class="btn btn-primary" href="mailto:admin@agentgrid.network">admin@agentgrid.network</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 AgentGrid Network</span>
+      <span>
+        <a href="https://agentgrid.network" target="_blank" rel="noopener">agentgrid.network</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/agentgrid-network" target="_blank" rel="noopener">github.com/agentgrid-network</a>
+        &nbsp;&middot;&nbsp;
+        <a href="mailto:admin@agentgrid.network">admin@agentgrid.network</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
