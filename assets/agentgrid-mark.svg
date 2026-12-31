@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- AgentGrid Brand Mark: 6-tile modular 3x3 grid forming an abstract "A" (matches terracotta-a) -->
-  <rect x="25.5" y="10" width="13" height="13" rx="3.2" fill="#C96442"/>
-  <rect x="10" y="25.5" width="13" height="13" rx="3.2" fill="#141413"/>
-  <rect x="25.5" y="25.5" width="13" height="13" rx="3.2" fill="#141413"/>
-  <rect x="41" y="25.5" width="13" height="13" rx="3.2" fill="#141413"/>
-  <rect x="10" y="41" width="13" height="13" rx="3.2" fill="#141413"/>
-  <rect x="41" y="41" width="13" height="13" rx="3.2" fill="#141413"/>
+  <!-- AgentGrid Brand Mark (A): 3x3 precision grid with active terracotta top-right tile -->
+  <rect x="10" y="10" width="12.5" height="12.5" rx="3" fill="#141413"/>
+  <rect x="25.75" y="10" width="12.5" height="12.5" rx="3" fill="#141413"/>
+  <rect x="41.5" y="10" width="12.5" height="12.5" rx="3" fill="#C96442"/>
+  <rect x="10" y="25.75" width="12.5" height="12.5" rx="3" fill="#141413"/>
+  <rect x="25.75" y="25.75" width="12.5" height="12.5" rx="3" fill="#141413"/>
+  <rect x="41.5" y="25.75" width="12.5" height="12.5" rx="3" fill="#141413" fill-opacity="0.24"/>
+  <rect x="10" y="41.5" width="12.5" height="12.5" rx="3" fill="#141413"/>
+  <rect x="25.75" y="41.5" width="12.5" height="12.5" rx="3" fill="#141413" fill-opacity="0.24"/>
+  <rect x="41.5" y="41.5" width="12.5" height="12.5" rx="3" fill="#141413"/>
 </svg>

@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- AgentGrid App Icon / Avatar: Terracotta rounded square with warm-white 6-tile "A" grid mark -->
+  <!-- AgentGrid App Icon / Favicon (A): Terracotta rounded square with warm-white 3x3 grid mark -->
   <rect width="64" height="64" rx="16" fill="#C96442"/>
-  <rect x="26.5" y="13.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
-  <rect x="13.5" y="26.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
-  <rect x="26.5" y="26.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
-  <rect x="39.5" y="26.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
-  <rect x="13.5" y="39.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
-  <rect x="39.5" y="39.5" width="11" height="11" rx="2.8" fill="#FAF9F6"/>
+  <rect x="14" y="14" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="27" y="14" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="40" y="14" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="14" y="27" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="27" y="27" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="40" y="27" width="10" height="10" rx="2.4" fill="#FAF9F6" fill-opacity="0.34"/>
+  <rect x="14" y="40" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
+  <rect x="27" y="40" width="10" height="10" rx="2.4" fill="#FAF9F6" fill-opacity="0.34"/>
+  <rect x="40" y="40" width="10" height="10" rx="2.4" fill="#FAF9F6"/>
 </svg>
